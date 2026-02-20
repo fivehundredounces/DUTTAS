@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dutta's Food & Party Hall</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS VARIABLES */
+        :root {
+            --red: #E31826;
+            --yellow: #FFC700;
+            --cream: #F9F6EE;
+            --blue: #1B36D1;
+            --black: #111111;
+            --white: #ffffff;
+            --veg-green: #008a00;
+            --font-head: 'Archivo Black', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--cream); 
+            color: var(--black); 
+            overflow-x: hidden;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 { font-family: var(--font-head); text-transform: uppercase; line-height: 1; }
+        p { font-size: 1.1rem; line-height: 1.5; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            text-decoration: none;
+            border: 3px solid var(--red);
+            color: var(--red);
+            text-transform: uppercase;
+            background: rgba(249, 246, 238, 0.9);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 4px 4px 0px var(--black);
+            position: relative;
+            z-index: 20;
+        }
+        .btn:hover { background: var(--red); color: var(--cream); transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--black); }
+        
+        .btn-solid { background: var(--red); color: var(--cream); }
+        .btn-solid:hover { background: var(--black); border-color: var(--black); color: var(--yellow); }
+
+        /* --- STICKER CLASSES --- */
+        .sticker {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(8px 8px 0px rgba(17, 17, 17, 0.8));
+            animation: float-sticker 6s ease-in-out infinite;
+        }
+        @keyframes float-sticker {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .sticker-pepper { top: -40px; right: -30px; width: clamp(100px, 15vw, 150px); animation-delay: 0s; transform: rotate(15deg); }
+        .sticker-samosa-hero { bottom: -50px; left: -20px; width: clamp(120px, 20vw, 180px); animation-delay: 2s; transform: rotate(-10deg); }
+        .sticker-dish { top: -80px; left: 10%; width: clamp(150px, 25vw, 250px); animation-delay: 1s; }
+        .sticker-samosa-catering { bottom: 20px; right: 5%; width: clamp(100px, 15vw, 160px); animation-delay: 3s; transform: rotate(25deg); }
+        .sticker-chai { top: 20px; right: 10%; width: clamp(120px, 20vw, 180px); animation-delay: 1.5s; transform: rotate(-15deg); }
+
+        /* --- HERO SECTION --- */
+        .hero-wrapper {
+            background-image: url('https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/69315f1ed310344c70cd328b_5a5c81110b81905205c43595e014890a_Page-Menu-Hero-imagewebp.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding: 4vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .hero-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); z-index: -1;
+        }
+        .hero {
+            position: relative; background-color: rgba(249, 246, 238, 0.1); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            width: 100%; max-width: 1300px; border-radius: 30px; padding: 40px; border: 4px solid var(--black);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 20px;
+        }
+        .card-nav {
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--black);
+            padding-bottom: 20px; flex-wrap: wrap; gap: 20px; position: relative; z-index: 20;
+        }
+        .nav-left { display: flex; align-items: center; gap: 15px; }
+        .logo-box {
+            width: 60px; height: 60px; border: 3px dashed var(--black); display: flex; align-items: center; justify-content: center;
+            font-size: 0.6rem; font-weight: bold; color: var(--black); text-transform: uppercase; background: rgba(249, 246, 238, 0.7);
+        }
+        .brand-text {
+            font-family: var(--font-head); font-size: 2rem; color: var(--yellow); letter-spacing: -1px; text-shadow: 3px 3px 0px var(--black);
+        }
+        .nav-center { display: flex; gap: 15px; }
+        .nav-btn {
+            border: 2px solid var(--black); color: var(--black); padding: 8px 20px; text-transform: uppercase;
+            text-decoration: none; font-family: var(--font-head); font-size: 0.9rem; transition: 0.3s; font-weight: 700; background: rgba(249, 246, 238, 0.8);
+        }
+        .nav-btn:hover { background: var(--black); color: var(--yellow); border-color: var(--black);}
+        .nav-right .nav-btn-solid {
+            background: var(--red); color: var(--cream); border: 2px solid var(--red); padding: 8px 20px; text-transform: uppercase;
+            text-decoration: none; font-family: var(--font-head); font-size: 0.9rem; transition: 0.3s; display: inline-block; box-shadow: 3px 3px 0px var(--black);
+        }
+        .nav-right .nav-btn-solid:hover { background: var(--black); border-color: var(--black); color: var(--yellow); transform: translate(-2px,-2px); box-shadow: 5px 5px 0px var(--black);}
+        .card-body {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+            padding: 60px 20px 40px 20px; gap: 30px; position: relative; z-index: 20;
+        }
+        .main-title {
+            font-size: clamp(4rem, 9vw, 9.5rem); color: var(--white); line-height: 0.85; letter-spacing: -3px; margin: 0;
+            text-transform: uppercase; text-shadow: 6px 6px 0px var(--black);
+        }
+        .sub-title {
+            font-family: var(--font-head); color: var(--black); font-size: clamp(1rem, 3vw, 1.8rem); text-transform: uppercase;
+            letter-spacing: 1px; margin: 0; background-color: var(--yellow); padding: 5px 15px; box-shadow: 3px 3px 0px var(--black); display: inline-block;
+        }
+        .card-actions { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+
+        @media (max-width: 900px) {
+            .hero { padding: 20px; } .card-nav { flex-direction: column; justify-content: center; }
+            .card-body { padding: 40px 10px 20px 10px; } .card-actions { flex-direction: column; width: 100%; max-width: 300px; } .btn { text-align: center; width: 100%; }
+        }
+
+        /* MARQUEE */
+        .marquee {
+            width: 100%; background: var(--black); color: var(--yellow); padding: 15px 0; overflow: hidden;
+            white-space: nowrap; font-family: var(--font-head); font-size: 1.5rem; position: relative; z-index: 15;
+        }
+        .marquee span { display: inline-block; animation: scrollText 15s linear infinite; }
+        @keyframes scrollText { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+        /* --- COMPACT MENU SECTION --- */
+        .menu {
+            background-color: var(--yellow); padding: 80px 20px; border-top: 5px solid var(--black);
+            border-bottom: 5px solid var(--black); position: relative;
+        }
+        .menu-container { max-width: 1300px; margin: 0 auto; position: relative; z-index: 20; }
+        .menu-header { text-align: center; margin-bottom: 50px; }
+        .menu-header h2 { font-size: clamp(3rem, 7vw, 5rem); color: var(--red); margin-bottom: 10px; }
+        .menu-header p { font-weight: 700; font-size: 1.2rem; }
+
+        .menu-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .menu-col {
+            background: var(--cream);
+            border: 4px solid var(--black);
+            box-shadow: 10px 10px 0px var(--black);
+            padding: 30px;
+        }
+        .col-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid var(--black);
+        }
+        .title-veg { color: var(--veg-green); }
+        .title-nonveg { color: var(--red); }
+
+        .menu-group { margin-bottom: 35px; }
+        .menu-group h4 {
+            font-size: 1.5rem; color: var(--blue); margin-bottom: 15px;
+            display: inline-block; background: var(--yellow); padding: 2px 10px;
+            border: 2px solid var(--black);
+        }
+
+        .menu-item-line { margin-bottom: 12px; }
+        .menu-line-flex {
+            display: flex; align-items: baseline; justify-content: space-between;
+            width: 100%; font-weight: 700; color: var(--black); font-size: 1.1rem;
+        }
+        .menu-name { white-space: nowrap; padding-right: 10px; }
+        .menu-dots {
+            flex-grow: 1; border-bottom: 2px dotted #aaa;
+            margin: 0 10px; position: relative; top: -5px;
+        }
+        .menu-price { white-space: nowrap; padding-left: 10px; font-family: var(--font-head); color: var(--red); }
+        .menu-desc {
+            font-size: 0.85rem; color: #555; font-weight: 400; 
+            margin-top: 2px; line-height: 1.2;
+        }
+
+        @media (max-width: 900px) {
+            .menu-split { grid-template-columns: 1fr; gap: 30px; }
+            .menu-col { padding: 20px; }
+        }
+
+        /* CATERING SECTION */
+        .catering { 
+            background-color: var(--red); color: var(--cream); padding: 100px 20px; text-align: center; 
+            position: relative; overflow: hidden;
+        }
+        .catering h2 { font-size: clamp(3rem, 7vw, 5rem); margin-bottom: 30px; position: relative; z-index: 20; }
+        .catering p { max-width: 800px; margin: 0 auto 40px auto; font-size: 1.4rem; position: relative; z-index: 20; }
+        .catering .btn { border-color: var(--cream); color: var(--cream); background: transparent; }
+        .catering .btn:hover { background: var(--cream); color: var(--red); }
+
+        /* CONTACT */
+        .contact { 
+            padding: 100px 20px; text-align: center; background: var(--cream); position: relative;
+        }
+        .contact h2 { font-size: clamp(3rem, 6vw, 4rem); color: var(--red); margin-bottom: 40px; position: relative; z-index: 20; }
+        .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; font-size: 1.2rem; font-weight: 700; position: relative; z-index: 20;}
+        .phone { font-size: 2.5rem; color: var(--red); font-family: var(--font-head); margin-top: 30px; display: block; text-decoration: none;}
+        .email { font-size: 1.2rem; color: var(--blue); font-weight: bold; margin-top: 10px; display: block; }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="hero-wrapper">
+        <section id="home" class="hero reveal">
+            <img src="https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/693161b867cf783bc5399891_Gourou-Banner-Pepper.webp" alt="Pepper Sticker" class="sticker sticker-pepper">
+            <img src="https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/690dfd07142067245d7b1736_Gourou-Button-Samosas-2.webp" alt="Samosa Sticker" class="sticker sticker-samosa-hero">
+            <nav class="card-nav">
+                <div class="nav-left">
+                    <div class="logo-box">[ LOGO ]</div>
+                    <span class="brand-text">DUTTA'S</span>
+                </div>
+                <div class="nav-center">
+                    <a href="#menu" class="nav-btn">Menu</a>
+                    <a href="#catering" class="nav-btn">Catering</a>
+                    <a href="#contact" class="nav-btn">Contact</a>
+                </div>
+                <div class="nav-right">
+                    <a href="#contact" class="nav-btn-solid">Order Now</a>
+                </div>
+            </nav>
+            <div class="card-body">
+                <h1 class="main-title">DUTTA’S FOOD <br> & PARTY HALL</h1>
+                <p class="sub-title">Street Food • Pizza Dosa • Catering • Party Hall</p>
+                <div class="card-actions">
+                    <a href="#menu" class="btn">View Menu</a>
+                    <a href="#contact" class="btn btn-solid">Order Now</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="marquee">
+        <span>STREET FOOD ✸ PIZZAS ✸ SHAKES ✸ BURGERS ✸ GARLIC BREAD ✸ SANDWICHES ✸ </span>
+    </div>
+
+    <section id="menu" class="menu">
+        <img src="https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/69316a17608ef1cdd4182a9d_1c03c5d9715589460f6d9bd1b0876d97_Gourou-Transition-Dish.webp" alt="Dish Sticker" class="sticker sticker-dish">
+
+        <div class="menu-container reveal">
+            
+            <div class="menu-header">
+                <h2>OUR RESTARAUNT'S MENU</h2>
+                <p>Authentic Flavors. Made Fresh.</p>
+            </div>
+
+            <div class="menu-split">
+                
+                <div class="menu-col">
+                    <h3 class="col-title title-veg">100% Vegetarian</h3>
+                    
+                    <div class="menu-group">
+                        <h4>Veg Pizza</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Cheese & Corn</span><span class="menu-dots"></span><span class="menu-price">170 / 300</span></div><div class="menu-desc">Cheese, Corn</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Margherita</span><span class="menu-dots"></span><span class="menu-price">150 / 270</span></div><div class="menu-desc">Cheese, Tomato Slice</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Farm Fresh</span><span class="menu-dots"></span><span class="menu-price">200 / 310</span></div><div class="menu-desc">Onion, Capsicum, Tomato, Black Olives</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Acchari</span><span class="menu-dots"></span><span class="menu-price">230 / 350</span></div><div class="menu-desc">Onion, Capsicum, Jalapeno, Mushroom</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Paneer Tikka</span><span class="menu-dots"></span><span class="menu-price">250 / 360</span></div><div class="menu-desc">Onion, Capsicum, Paneer, Jalapeno, Red Pepper</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Barbeque</span><span class="menu-dots"></span><span class="menu-price">240 / 350</span></div><div class="menu-desc">Corn, Paprika, Onion, Pineapple, Mushroom</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Paneer Bonanza</span><span class="menu-dots"></span><span class="menu-price">300 / 410</span></div><div class="menu-desc">Onion, Capsicum, Marinated Cheese Burst</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Dutta's Special</span><span class="menu-dots"></span><span class="menu-price">350 / 470</span></div><div class="menu-desc">All Veg Toppings</div></div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>Veg Burgers & Sandwiches</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Aloo Patty Burger</span><span class="menu-dots"></span><span class="menu-price">40</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Noodle Burger</span><span class="menu-dots"></span><span class="menu-price">50</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Super Veg Burger</span><span class="menu-dots"></span><span class="menu-price">80</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Cheese Burger</span><span class="menu-dots"></span><span class="menu-price">90</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Dutta's Special Burger</span><span class="menu-dots"></span><span class="menu-price">120</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Veg Grill Sandwich</span><span class="menu-dots"></span><span class="menu-price">80</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Paneer Tikka Sandwich</span><span class="menu-dots"></span><span class="menu-price">100</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Veg Club Sandwich</span><span class="menu-dots"></span><span class="menu-price">160</span></div></div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>Veg Pasta & Sides</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Red Sauce Pasta</span><span class="menu-dots"></span><span class="menu-price">130</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">White Sauce / Mix Sauce</span><span class="menu-dots"></span><span class="menu-price">150 / 170</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Mac and Cheese</span><span class="menu-dots"></span><span class="menu-price">190</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">French Fries / Masala</span><span class="menu-dots"></span><span class="menu-price">100 / 120</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Loaded Fries</span><span class="menu-dots"></span><span class="menu-price">150</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Classic Garlic Bread</span><span class="menu-dots"></span><span class="menu-price">100</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Stuffed Cheese GB</span><span class="menu-dots"></span><span class="menu-price">180</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Veg / Paneer Wrap</span><span class="menu-dots"></span><span class="menu-price">100 / 130</span></div></div>
+                    </div>
+                </div>
+
+                <div class="menu-col">
+                    <h3 class="col-title title-nonveg">Non-Veg & Drinks</h3>
+                    
+                    <div class="menu-group">
+                        <h4>Non-Veg Pizza</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Tandoori Chicken</span><span class="menu-dots"></span><span class="menu-price">230 / 360</span></div><div class="menu-desc">Onion, Capsicum, Tandoori Chicken</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Classic</span><span class="menu-dots"></span><span class="menu-price">250 / 380</span></div><div class="menu-desc">Onion, Roasted Chicken, Top Butter</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Spicy Overloaded</span><span class="menu-dots"></span><span class="menu-price">300 / 430</span></div><div class="menu-desc">Roasted Chk, Seekh Kabab, Onion, Green Chilli</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Barbeque Chicken</span><span class="menu-dots"></span><span class="menu-price">320 / 450</span></div><div class="menu-desc">Onion, Barbeque Chicken, Olive</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Peproni</span><span class="menu-dots"></span><span class="menu-price">350 / 480</span></div><div class="menu-desc">Roasted Chicken & Peproni</div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Egg + Chicken Pizza</span><span class="menu-dots"></span><span class="menu-price">280 / 380</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Dutta's Special (NV)</span><span class="menu-dots"></span><span class="menu-price">400 / 520</span></div><div class="menu-desc">Tandoori Chk, Seekh Kabab, Chicken Sauces, Olives</div></div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>Non-Veg Burgers & Sandwiches</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Egg Burger / Sandwich</span><span class="menu-dots"></span><span class="menu-price">50 / 100</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Thai Burger</span><span class="menu-dots"></span><span class="menu-price">70</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Grill Chicken Burger</span><span class="menu-dots"></span><span class="menu-price">130</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Tikka Sandwich</span><span class="menu-dots"></span><span class="menu-price">130</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Club Sandwich</span><span class="menu-dots"></span><span class="menu-price">210</span></div></div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>Non-Veg Sides & Mains</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Nuggets (8pc)</span><span class="menu-dots"></span><span class="menu-price">140</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Chicken Popcorn</span><span class="menu-dots"></span><span class="menu-price">160</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Seekh Kabab (2pc)</span><span class="menu-dots"></span><span class="menu-price">180</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Crispy Chicken Strips (7pc)</span><span class="menu-dots"></span><span class="menu-price">200</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Roasted Chicken Wrap</span><span class="menu-dots"></span><span class="menu-price">180</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Butter Chicken</span><span class="menu-dots"></span><span class="menu-price">320 / 600</span></div></div>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>Shakes & Beverages</h4>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Vanilla / Strawberry</span><span class="menu-dots"></span><span class="menu-price">100</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Cold Coffee</span><span class="menu-dots"></span><span class="menu-price">100</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Oreo / Butter Scotch</span><span class="menu-dots"></span><span class="menu-price">130</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Caramel Oreo</span><span class="menu-dots"></span><span class="menu-price">150</span></div></div>
+                        <div class="menu-item-line"><div class="menu-line-flex"><span class="menu-name">Hot Coffee</span><span class="menu-dots"></span><span class="menu-price">60</span></div></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="catering" class="catering">
+        <img src="https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/690dfd3da4b904715e6de701_Gourou_Button-Samosas%20(2).webp" alt="Samosas Sticker" class="sticker sticker-samosa-catering">
+        <div class="reveal">
+            <h2>PARTY HALL & CATERING</h2>
+            <p>Wedding Party? Make your next event unforgettable. We offer live catering stations, customized menus, and a premium banquet hall ready for your celebrations and parties.</p>
+            <a href="#contact" class="btn" style="margin-top: 20px;">Book Your Event</a>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <span>WEDDINGS ✸ BIRTHDAYS ✸ CORPORATE EVENTS ✸ HOME PARTIES ✸ GET-TOGETHERS ✸ </span>
+    </div>
+
+    <section id="contact" class="contact">
+        <img src="https://cdn.prod.website-files.com/68f7aa75172fc151a98fe029/690c9498f052a927e5c7f483_Gourou-Chai-tea.webp" alt="Chai Tea Sticker" class="sticker sticker-chai">
+        <div class="reveal">
+            <h2>COME VISIT!!!</h2>
+            <div class="contact-info">
+                <div>
+                    <p>📍 <strong>ADDRESS</strong></p>
+                    <p>Opp. SBI Bank, V.P.O. Daroli Kalan,<br>Jalandhar</p>
+                </div>
+                <div>
+                    <p>🕒 <strong>HOURS</strong></p>
+                    <p>Open Everyday<br>11:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+            <a href="tel:+917508811117" class="phone">+91 75088-11117</a>
+            <span class="email">duttasfood@gmail.com</span>
+        </div>
+    </section>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
